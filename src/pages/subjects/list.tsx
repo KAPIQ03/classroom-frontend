@@ -8,10 +8,10 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
+  Select,
 } from '@/components/ui/select';
 import { DEPARTMENTS_OPTTIONS } from '@/constants';
 import { Subject } from '@/types';
-import { Select } from '@radix-ui/react-select';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef } from '@tanstack/react-table';
 import { Search } from 'lucide-react';
