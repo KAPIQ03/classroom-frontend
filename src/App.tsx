@@ -14,7 +14,7 @@ import { ThemeProvider } from './components/refine-ui/theme/theme-provider';
 import { dataProvider } from './providers/data';
 import Dashboard from '@/pages/Dashboard.tsx';
 import SubjectsList from '@/pages/subjects/list';
-import SubjectsCreate from '@/pages/subjects/Create';
+import SubjectsCreate from '@/pages/subjects/create';
 import { BookOpen, Home } from 'lucide-react';
 import { Layout } from './components/refine-ui/layout/layout';
 
