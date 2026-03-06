@@ -3,6 +3,7 @@ import { DataTable } from '@/components/refine-ui/data-table/data-table';
 import { Breadcrumb } from '@/components/refine-ui/layout/breadcrumb';
 import { ListView } from '@/components/refine-ui/views/list-view';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import {
 	SelectContent,
 	SelectItem,
@@ -10,7 +11,7 @@ import {
 	SelectValue,
   Select,
 } from '@/components/ui/select';
-import { DEPARTMENTS_OPTTIONS } from '@/constants';
+import { DEPARTMENT_OPTIONS } from '@/constants';
 import { Subject } from '@/types';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef } from '@tanstack/react-table';
@@ -57,7 +58,7 @@ const SubjectList = () => {
 				},
 				{
 					id: 'department',
-					accessorKey: 'department',
+					accessorKey: 'department.name',
 					size: 150,
 					header: () => <p className='column-title'>Department</p>,
 					cell: ({ getValue }) => (
@@ -97,12 +98,12 @@ const SubjectList = () => {
 				<div className='actions-row'>
 					<div className='search-field'>
 						<Search className='search-icon' />
-						<input
+						<Input
 							type='text'
 							placeholder='Search by name'
 							className='pl-10 w-full'
 							value={searchQuery}
-							onChange={e => setSearchQuery(e.target.value)}
+							onChange={(e) => setSearchQuery(e.target.value)}
 						/>
 					</div>
 					<div className='flex gap-2 w-full sm:w-auto'>
@@ -114,7 +115,7 @@ const SubjectList = () => {
 							</SelectTrigger>
 							<SelectContent>
 								<SelectItem value='all'>All Departments</SelectItem>
-								{DEPARTMENTS_OPTTIONS.map(department => (
+								{DEPARTMENT_OPTIONS.map(department => (
 									<SelectItem key={department.value} value={department.value}>
 										{department.label}
 									</SelectItem>
